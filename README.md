@@ -15,7 +15,7 @@ O primeiro acesso ao painel é criado em `/admin/primeiro-acesso?token=<SETUP_TO
 
 Na Vercel, cada build roda `scripts/migrate.mjs` antes de compilar. As tabelas ficam no schema `loja`, separadas do resto do banco. Se o banco já tiver outras tabelas, o script lista o que encontrou e para até `DB_MIGRATE=1`.
 
-Este repositório é público: senhas e chaves ficam nas variáveis de ambiente da Vercel. O acesso à Evolution API é cadastrado no painel, em WhatsApp.
+Este repositório é público: senhas e chaves ficam nas variáveis de ambiente da Vercel. O acesso à Evolution API vem de `EVOLUTION_API_URL` e `EVOLUTION_API_KEY`; sem elas, pode ser cadastrado uma vez no painel, em WhatsApp.
 
 ## Como funciona
 

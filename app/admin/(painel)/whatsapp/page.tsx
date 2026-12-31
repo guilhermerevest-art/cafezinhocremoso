@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Formulario } from "@/components/Formulario";
 import { exigirAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { lerConexao } from "@/lib/whatsapp";
+import { acessoDoAmbiente, lerConexao } from "@/lib/whatsapp";
 import { desconectarWhatsapp, salvarAcessoWhatsapp, testarWhatsapp } from "../../acoes";
 import { Conectar } from "./Conectar";
 
@@ -28,14 +28,15 @@ export default async function Whatsapp() {
           {con.erro ? <p role="alert" className="erro mt-4">{con.erro}</p> : <Conectar />}
         </section>
       )}
-      <details className="caixa mt-6" open={con.estado === "sem_acesso" || con.estado === "erro"}>
-        <summary className="font-titulo text-2xl">Acesso à Evolution API</summary>
+      {!acessoDoAmbiente() && <details className="caixa mt-6" open={con.estado === "sem_acesso" || con.estado === "erro"}>
+        <summary className="font-titulo text-2xl">Servidor da Evolution API</summary>
+        <p className="mt-3">Preencha só uma vez. Depois disso, é só conectar pelo QR Code.</p>
         <div className="mt-4"><Formulario acao={salvarAcessoWhatsapp} botao="Salvar acesso" enviando="Testando…">
           <div><label className="rotulo" htmlFor="url">Endereço do servidor</label><input id="url" name="url" type="url" required defaultValue={a.url} placeholder="https://evolution.seusite.com.br" className="campo" /></div>
           <div><label className="rotulo" htmlFor="chave">Chave de acesso (API key)</label><input id="chave" name="chave" type="password" autoComplete="off" placeholder={a.tem_chave ? "Salva. Preencha só para trocar" : ""} className="campo" /></div>
-          <div><label className="rotulo" htmlFor="instancia">Nome da instância</label><input id="instancia" name="instancia" required maxLength={50} defaultValue={a.instancia || "cafezinhocremoso"} aria-describedby="inst" className="campo" /><p id="inst" className="mt-1 text-sm text-cafe-claro">Se ela não existir, será criada ao conectar.</p></div>
+          <input type="hidden" name="instancia" value={a.instancia || "cafezinhocremoso"} />
         </Formulario></div>
-      </details>
+      </details>}
     </div>
   );
 }

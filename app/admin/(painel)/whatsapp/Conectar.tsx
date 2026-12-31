@@ -53,17 +53,17 @@ export function Conectar() {
       ) : null}
       {ativo ? <p role="status" className="mt-4 font-semibold">Aguardando a conexão…</p> : null}
       {ativo ? <button type="button" className="link mt-2 min-h-11" onClick={() => setR({})}>Escolher outra forma</button> : (
-        <div className="space-y-8">
-          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); pedir(tel); }}>
-            <h3 className="font-bold">Estou no celular que vai ser conectado</h3>
-            <div><label htmlFor="tel-conectar" className="rotulo">Número do WhatsApp da loja, com DDD</label><input id="tel-conectar" type="tel" required value={tel} onChange={(e) => setTel(e.target.value)} placeholder="(11) 98765-4321" className="campo" /></div>
-            <button className="botao w-full sm:w-auto" disabled={ocupado}>{ocupado ? "Gerando…" : "Receber código"}</button>
-          </form>
-          <div className="space-y-3 border-t border-linha pt-6">
-            <h3 className="font-bold">Estou em outra tela</h3>
-            <p>Mostre o QR Code aqui e leia com o celular da loja.</p>
-            <button type="button" className="botao-leve w-full sm:w-auto" disabled={ocupado} onClick={() => { pedidos.current = 0; pedir(null); }}>{ocupado ? "Gerando…" : "Mostrar QR Code"}</button>
-          </div>
+        <div>
+          <p>Toque no botão e leia o QR Code com o celular da loja.</p>
+          <button type="button" className="botao mt-4 w-full sm:w-auto" disabled={ocupado} onClick={() => { pedidos.current = 0; pedir(null); }}>{ocupado ? "Gerando…" : "Conectar WhatsApp"}</button>
+          <details className="mt-6 border-t border-linha pt-4">
+            <summary className="link inline-block py-2">Estou no próprio celular da loja</summary>
+            <form className="mt-3 space-y-3" onSubmit={(e) => { e.preventDefault(); pedir(tel); }}>
+              <p>Sem outra tela para mostrar o QR Code, conecte digitando um código no WhatsApp.</p>
+              <div><label htmlFor="tel-conectar" className="rotulo">Número do WhatsApp da loja, com DDD</label><input id="tel-conectar" type="tel" required value={tel} onChange={(e) => setTel(e.target.value)} placeholder="(11) 98765-4321" className="campo" /></div>
+              <button className="botao-leve w-full sm:w-auto" disabled={ocupado}>{ocupado ? "Gerando…" : "Receber código"}</button>
+            </form>
+          </details>
         </div>
       )}
     </div>
