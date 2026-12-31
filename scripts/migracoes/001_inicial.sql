@@ -41,12 +41,13 @@ create table loja.imagens (
 create table loja.produtos (
   id serial primary key,
   nome text not null,
+  tamanho text not null default '', -- produtos com o mesmo nome e tamanhos diferentes aparecem juntos
   slug text not null unique,
   resumo text not null default '',
   descricao text not null default '',
   preco_centavos int not null check (preco_centavos > 0),
   preco_antigo_centavos int check (preco_antigo_centavos > 0),
-  estoque int check (estoque >= 0), -- null = feito sob encomenda, sem limite
+  estoque int check (estoque >= 0), -- null = sem controle de estoque
   categoria_id int references loja.categorias(id) on delete set null,
   imagens uuid[] not null default '{}',
   ativo boolean not null default true,

@@ -10,7 +10,7 @@ export type Config = {
 };
 export type Categoria = { id: number; nome: string; slug: string; ordem: number };
 export type Produto = {
-  id: number; nome: string; slug: string; resumo: string; descricao: string; preco_centavos: number;
+  id: number; nome: string; tamanho: string; slug: string; resumo: string; descricao: string; preco_centavos: number;
   preco_antigo_centavos: number | null; estoque: number | null; categoria_id: number | null; categoria: string | null;
   imagens: string[]; ativo: boolean; destaque: boolean;
 };
@@ -21,7 +21,7 @@ export const podeVender = (c: Config) =>
 
 export const lerCategorias = cache(async () => db()<Categoria[]>`select * from loja.categorias order by ordem, nome`);
 
-const colunas = () => db()`p.id, p.nome, p.slug, p.resumo, p.descricao, p.preco_centavos, p.preco_antigo_centavos,
+const colunas = () => db()`p.id, p.nome, p.tamanho, p.slug, p.resumo, p.descricao, p.preco_centavos, p.preco_antigo_centavos,
   p.estoque, p.categoria_id, c.nome as categoria, p.imagens, p.ativo, p.destaque`;
 
 export async function listarProdutos(f: { categoria?: string; busca?: string; inativos?: boolean } = {}) {
@@ -30,11 +30,25 @@ export async function listarProdutos(f: { categoria?: string; busca?: string; in
   return sql<Produto[]>`select ${colunas()} from loja.produtos p left join loja.categorias c on c.id = p.categoria_id
     where true ${f.inativos ? sql`` : sql`and p.ativo`} ${f.categoria ? sql`and c.slug = ${f.categoria}` : sql``}
     ${termo ? sql`and (p.nome ilike ${termo} or p.resumo ilike ${termo})` : sql``}
-    order by (p.estoque is not distinct from 0), p.destaque desc, p.criado_em desc limit 200`;
+    order by c.ordem nulls last, c.nome, p.destaque desc, p.id limit 300`;
 }
 export const lerProduto = cache(async (slug: string) =>
   (await db()<Produto[]>`select ${colunas()} from loja.produtos p left join loja.categorias c on c.id = p.categoria_id
     where p.slug = ${slug} and p.ativo`)[0]);
+/** Outros tamanhos do mesmo produto, para a escolha na página dele. */
+export async function lerTamanhos(p: Produto) {
+  return db()<{ slug: string; tamanho: string; preco_centavos: number }[]>`select slug, tamanho, preco_centavos from loja.produtos
+    where ativo and lower(nome) = lower(${p.nome}) and tamanho <> '' and categoria_id is not distinct from ${p.categoria_id} order by preco_centavos`;
+}
+/** Junta os tamanhos de um mesmo produto em uma só linha do cardápio. */
+export function agrupar(l: Produto[]) {
+  const m = new Map<string, Produto[]>();
+  for (const p of l) {
+    const k = p.tamanho ? `${p.categoria_id}|${p.nome.toLowerCase()}` : `#${p.id}`;
+    m.set(k, [...(m.get(k) ?? []), p]);
+  }
+  return [...m.values()].map((g) => g.sort((a, b) => a.preco_centavos - b.preco_centavos));
+}
 export async function lerProdutoPorId(id: number) {
   return (await db()<Produto[]>`select ${colunas()} from loja.produtos p left join loja.categorias c on c.id = p.categoria_id where p.id = ${id}`)[0];
 }

@@ -7,27 +7,29 @@ export function Espuma({ className = "" }: { className?: string }) {
   );
 }
 
-/** Caneca esmaltada com creme de café. */
-export function Caneca({ className = "", vapor = false }: { className?: string; vapor?: boolean }) {
-  const pintas = [[92, 210, 3], [118, 262, 2], [150, 226, 2.5], [181, 288, 3], [214, 218, 2], [238, 262, 3], [130, 312, 2.5], [206, 326, 2], [96, 290, 2], [252, 304, 2], [168, 252, 1.8], [228, 190, 2], [108, 184, 2], [186, 194, 2.4]];
+/** A xícara sorridente da logo, redesenhada em vetor para ficar nítida em qualquer tamanho. */
+export function Xicara({ className = "", completa = false }: { className?: string; completa?: boolean }) {
+  const coracao = "M0 8C-4-8-28-6-24 14-21 28-6 34 0 44 6 34 21 28 24 14 28-6 4-8 0 8z";
   return (
-    <svg viewBox="0 0 380 400" aria-hidden className={className}>
-      {vapor && (
-        <g className="vapor" fill="none" stroke="#f6e6d0" strokeWidth="7" strokeLinecap="round">
-          <path d="M130 78c-18-22 18-34 0-62" /><path d="M178 58c-18-20 18-30 0-54" /><path d="M224 78c-18-22 18-34 0-62" />
-        </g>
+    <svg viewBox="0 0 440 400" aria-hidden className={className}>
+      {completa && (
+        <>
+          <g className="vapor" fill="none" stroke="#fffdfa" strokeWidth="8" strokeLinecap="round">
+            <path d="M160 108c-20-24 20-38 0-70" /><path d="M212 92c-20-24 20-38 0-70" /><path d="M264 108c-20-24 20-38 0-70" />
+          </g>
+          <g fill="#e8697d"><path transform="translate(62 62) rotate(-14) scale(1.25)" d={coracao} /><path transform="translate(116 22) rotate(12) scale(.7)" d={coracao} /><path transform="translate(26 134) rotate(-22) scale(.6)" d={coracao} /></g>
+        </>
       )}
-      <ellipse cx="180" cy="374" rx="138" ry="16" fill="#000" opacity=".22" />
-      <path d="M276 196c74-14 84 104-8 108" fill="none" stroke="#1d3f94" strokeWidth="26" strokeLinecap="round" />
-      <path d="M276 196c74-14 84 104-8 108" fill="none" stroke="#f7f9f8" strokeWidth="14" strokeLinecap="round" />
-      <path d="M70 150h220v164c0 34-22 56-56 56H126c-34 0-56-22-56-56z" fill="#f7f9f8" />
-      <path d="M252 150h38v164c0 34-22 56-56 56h-20c28-10 38-30 38-58z" fill="#d9e0e4" />
-      {pintas.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#1d3f94" opacity=".75" />)}
-      <path d="M66 150c-6-34 26-36 34-46 8-24 34-30 50-20 14-24 54-20 58 6 26-6 44 10 42 26 28 2 46 14 44 34z" fill="#f6e6d0" />
-      <path d="M100 138c18-20 40-4 58-18s40-14 50 2 34 4 46 16" fill="none" stroke="#d2935a" strokeWidth="9" strokeLinecap="round" />
-      <path d="M150 104c12-12 32-12 40 0" fill="none" stroke="#d2935a" strokeWidth="7" strokeLinecap="round" opacity=".7" />
-      <path d="M96 156h36v22a13 13 0 0 1-26 0c0-8-10-6-10-14z" fill="#f6e6d0" /><path d="M200 156h30v44a11 11 0 0 1-22 0v-26c0-8-8-8-8-14z" fill="#f6e6d0" />
-      <rect x="58" y="144" width="244" height="16" rx="8" fill="#1d3f94" />
+      <ellipse cx="212" cy="350" rx="190" ry="30" fill="#d9c9b4" /><ellipse cx="212" cy="342" rx="190" ry="30" fill="#fdf6ea" /><ellipse cx="212" cy="340" rx="112" ry="15" fill="#e9dcc9" />
+      <path d="M340 184c78-22 88 92-24 96" fill="none" stroke="#e9dcc9" strokeWidth="24" strokeLinecap="round" />
+      <path d="M340 180c78-22 88 92-24 96" fill="none" stroke="#fdf6ea" strokeWidth="18" strokeLinecap="round" />
+      <path d="M66 150h292c0 104-42 188-108 188h-76C108 338 66 254 66 150z" fill="#fdf6ea" />
+      <path d="M322 150h36c0 104-42 188-108 188h-34c66-8 106-88 106-188z" fill="#e9dcc9" />
+      <ellipse cx="212" cy="150" rx="146" ry="30" fill="#fffdfa" /><ellipse cx="212" cy="153" rx="130" ry="22" fill="#5b3324" />
+      <path d="M140 156c26-14 46 8 70-3s46-8 66 2" fill="none" stroke="#e7c79f" strokeWidth="7" strokeLinecap="round" />
+      <g fill="none" stroke="#3b2219" strokeWidth="7" strokeLinecap="round"><path d="M138 232c8 12 26 12 34 0" /><path d="M242 232c8 12 26 12 34 0" /><path d="M186 250c8 20 34 20 42 0" /></g>
+      <ellipse cx="130" cy="262" rx="19" ry="11" fill="#f3a9a9" /><ellipse cx="284" cy="262" rx="19" ry="11" fill="#f3a9a9" />
+      {completa && <g><path d="M92 158C74 176 66 190 60 212" fill="none" stroke="#a98f7d" strokeWidth="3" /><path d="M44 212h32l10 14v44H34v-44z" fill="#fffdfa" stroke="#e0cfba" strokeWidth="2" /><path transform="translate(60 232) scale(.55)" d={coracao} fill="#e8697d" /></g>}
     </svg>
   );
 }
@@ -35,8 +37,8 @@ export function Caneca({ className = "", vapor = false }: { className?: string; 
 export function Foto({ id, alt, className = "", prioridade = false }: { id?: string; alt: string; className?: string; prioridade?: boolean }) {
   if (id) return <img src={`/imagem/${id}`} alt={alt} loading={prioridade ? "eager" : "lazy"} fetchPriority={prioridade ? "high" : undefined} className={`object-cover ${className}`} />;
   return (
-    <span role="img" aria-label={`${alt} (sem foto)`} className={`flex items-center justify-center bg-[#d5dff3] ${className}`}>
-      <Caneca className="h-3/5 w-3/5" />
+    <span role="img" aria-label={`${alt} (sem foto)`} className={`flex items-center justify-center bg-[#cfe4dd] ${className}`}>
+      <Xicara className="h-3/5 w-3/5" />
     </span>
   );
 }

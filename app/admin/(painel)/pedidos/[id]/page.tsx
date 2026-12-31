@@ -38,7 +38,7 @@ export default async function PedidoAdmin({ params }: PageProps<"/admin/pedidos/
                 <select id="status" name="status" defaultValue={proxima} className="campo">{[...lista, "cancelado" as Status].map((s) => <option key={s} value={s}>{STATUS[s]}{s === p.status ? " (atual)" : ""}</option>)}</select></div>
               {p.status === "aguardando_pagamento" && <p className="aviso">Antes de confirmar, confira no app do banco se entraram {reais(p.total_centavos)}. A identificação do Pix é CC{p.numero}. Os itens ficam reservados até você cancelar.</p>}
               {p.entrega === "entrega" ? <div><label className="rotulo" htmlFor="rastreio">Código de rastreio (opcional)</label><input id="rastreio" name="rastreio" defaultValue={p.rastreio} className="campo" /></div> : <input type="hidden" name="rastreio" value={p.rastreio} />}
-              {conectado ? <label className="flex min-h-11 items-center gap-3"><input type="checkbox" name="avisar" defaultChecked className="h-5 w-5 accent-cobalto" />Avisar o cliente no WhatsApp</label>
+              {conectado ? <label className="flex min-h-11 items-center gap-3"><input type="checkbox" name="avisar" defaultChecked className="h-5 w-5 accent-rosa-forte" />Avisar o cliente no WhatsApp</label>
                 : <p className="text-sm"><Link className="link" href="/admin/whatsapp">Conecte o WhatsApp</Link> para avisar o cliente automaticamente.</p>}
             </Formulario></div>
           )}
@@ -60,7 +60,7 @@ export default async function PedidoAdmin({ params }: PageProps<"/admin/pedidos/
         <section className="caixa">
           <h2 className="text-2xl">Histórico</h2>
           <ul className="mt-3 space-y-2">{p.historico.map((h, i) => <li key={i}>{STATUS[h.status]} <span className="text-sm text-cafe-claro">{quando.format(h.em)}</span></li>)}</ul>
-          {avisos.length > 0 && <><h3 className="mt-5 font-bold">Avisos no WhatsApp</h3><ul className="mt-2 space-y-2 text-sm">{avisos.map((a, i) => <li key={i} className={a.ok ? "" : "text-chita"}>{STATUS[a.evento as Status]} para {a.destino === "cliente" ? "o cliente" : "a loja"}: {a.ok ? "enviado" : `falhou. ${a.erro}`}</li>)}</ul></>}
+          {avisos.length > 0 && <><h3 className="mt-5 font-bold">Avisos no WhatsApp</h3><ul className="mt-2 space-y-2 text-sm">{avisos.map((a, i) => <li key={i} className={a.ok ? "" : "text-alerta"}>{STATUS[a.evento as Status]} para {a.destino === "cliente" ? "o cliente" : "a loja"}: {a.ok ? "enviado" : `falhou. ${a.erro}`}</li>)}</ul></>}
         </section>
       </div>
     </>

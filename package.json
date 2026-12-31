@@ -9,8 +9,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
-    "db:migrate": "node scripts/migrate.mjs",
-    "db:seed": "node scripts/seed-exemplo.mjs"
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.1",

@@ -68,7 +68,7 @@ export async function criarPedido(d: DadosPedido): Promise<{ id: number; token: 
     if (ja) return { id: ja.id, token: ja.token, novo: false, diferente: ja.resumo_envio !== resumo };
 
     const ids = d.itens.map((i) => i.id);
-    const produtos = await tx`select id, nome, preco_centavos, estoque from loja.produtos where id in ${tx(ids)} and ativo order by id for update`;
+    const produtos = await tx`select id, nome || case when tamanho <> '' then ', ' || tamanho else '' end as nome, preco_centavos, estoque from loja.produtos where id in ${tx(ids)} and ativo order by id for update`;
     const linhas = d.itens.map((i) => {
       const p = produtos.find((x) => x.id === i.id);
       if (!p) throw new ErroPedido("Um produto do carrinho saiu da loja. Volte ao carrinho para revisar.");

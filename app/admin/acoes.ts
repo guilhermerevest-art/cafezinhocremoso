@@ -72,9 +72,10 @@ export async function salvarProduto(f: FormData): Promise<Retorno> {
   const antigoTxt = t(f, "preco_antigo"), antigo = antigoTxt ? paraCentavos(antigoTxt) : null;
   if (antigoTxt && (!antigo || antigo <= preco)) return { erro: "O preço antes da oferta precisa ser maior que o preço atual." };
   const estTxt = t(f, "estoque"), estoque = estTxt === "" ? null : Number(estTxt);
-  if (estoque !== null && (!/^\d{1,6}$/.test(estTxt))) return { erro: "O estoque precisa ser um número inteiro, ou vazio se for sob encomenda." };
+  if (estoque !== null && (!/^\d{1,6}$/.test(estTxt))) return { erro: "O estoque precisa ser um número inteiro, ou vazio para não controlar." };
   const imagens = f.getAll("imagens").map(String).filter((i) => /^[0-9a-f-]{36}$/.test(i)).slice(0, 8);
-  const dados = { nome, resumo: t(f, "resumo", 200), descricao: t(f, "descricao", 5000), preco_centavos: preco, preco_antigo_centavos: antigo, estoque, categoria_id: inteiro(f.get("categoria_id")), imagens, ativo: f.has("ativo"), destaque: f.has("destaque") };
+  const tamanho = t(f, "tamanho", 30);
+  const dados = { nome, tamanho, resumo: t(f, "resumo", 200), descricao: t(f, "descricao", 5000), preco_centavos: preco, preco_antigo_centavos: antigo, estoque, categoria_id: inteiro(f.get("categoria_id")), imagens, ativo: f.has("ativo"), destaque: f.has("destaque") };
   const sql = db();
   const id = inteiro(f.get("id"));
   if (id) {
@@ -87,7 +88,7 @@ export async function salvarProduto(f: FormData): Promise<Retorno> {
     revalidatePath("/admin/produtos");
     redirect("/admin/produtos?salvo=1");
   }
-  const base = slugar(nome);
+  const base = slugar(`${nome} ${tamanho}`);
   for (let n = 1; n < 50; n++) {
     const slug = n === 1 ? base : `${base}-${n}`;
     const r = await sql`insert into loja.produtos ${sql({ ...dados, slug })} on conflict (slug) do nothing returning id`;

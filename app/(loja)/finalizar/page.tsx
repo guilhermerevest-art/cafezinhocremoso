@@ -14,7 +14,7 @@ function Campo({ nome, rotulo, erro, className = "", ...p }: { nome: string; rot
     <div className={className}>
       <label htmlFor={nome} className="rotulo">{rotulo}</label>
       <input id={nome} name={nome} className="campo" aria-invalid={erro ? true : undefined} aria-describedby={erro ? `${nome}-erro` : undefined} {...p} />
-      {erro && <p id={`${nome}-erro`} className="mt-1 text-sm font-semibold text-chita">{erro}</p>}
+      {erro && <p id={`${nome}-erro`} className="mt-1 text-sm font-semibold text-alerta">{erro}</p>}
     </div>
   );
 }
@@ -29,7 +29,7 @@ export default function Finalizar() {
   const chave = useRef("");
   const router = useRouter();
 
-  if (enviando === false && vazio) return <div className="mx-auto max-w-4xl px-4 pt-10"><h1 className="text-4xl">Finalizar pedido</h1><p className="mt-6">Seu carrinho está vazio. <Link className="link" href="/#produtos">Ver produtos</Link></p></div>;
+  if (enviando === false && vazio) return <div className="mx-auto max-w-4xl px-4 pt-10"><h1 className="text-4xl">Finalizar pedido</h1><p className="mt-6">Seu carrinho está vazio. <Link className="link" href="/#cardapio">Ver cardápio</Link></p></div>;
   if (falhou) return <p role="alert" className="erro mx-auto mt-10 max-w-4xl">Não foi possível carregar o pedido. Recarregue a página.</p>;
   if (!resumo) return <p role="status" className="mx-auto max-w-4xl px-4 pt-10">Carregando…</p>;
   if (!resumo.vendendo || problema) return <p className="mx-auto max-w-4xl px-4 pt-10 text-lg">{problema ? "Alguns itens mudaram." : "A loja ainda não está recebendo pedidos."} <Link className="link" href="/carrinho">Voltar ao carrinho</Link></p>;
@@ -60,8 +60,8 @@ export default function Finalizar() {
   }
 
   const opcao = (v: "entrega" | "retirada", titulo: string, preco: string, info: string) => (
-    <label className={`flex cursor-pointer gap-3 rounded-2xl border-2 p-4 ${entrega === v ? "border-cobalto bg-white" : "border-linha bg-white"}`}>
-      <input type="radio" name="entrega" value={v} checked={entrega === v} onChange={() => setEscolha(v)} className="mt-1 h-5 w-5 shrink-0 accent-cobalto" />
+    <label className={`flex cursor-pointer gap-3 rounded-2xl border-2 p-4 ${entrega === v ? "border-rosa-forte bg-white" : "border-linha bg-white"}`}>
+      <input type="radio" name="entrega" value={v} checked={entrega === v} onChange={() => setEscolha(v)} className="mt-1 h-5 w-5 shrink-0 accent-rosa-forte" />
       <span><span className="font-semibold">{titulo}, {preco}</span>{info && <span className="block text-sm">{info}</span>}</span>
     </label>
   );
@@ -100,13 +100,13 @@ export default function Finalizar() {
           </fieldset>
           <div>
             <label htmlFor="observacao" className="rotulo">Observação (opcional)</label>
-            <textarea id="observacao" name="observacao" rows={3} maxLength={500} className="campo" placeholder="Cor, nome para gravar, recado do presente" />
+            <textarea id="observacao" name="observacao" rows={3} maxLength={500} className="campo" placeholder="Ponto de referência, melhor horário, recado" />
           </div>
         </div>
-        <aside className="self-start rounded-3xl bg-espuma p-6 md:sticky md:top-4">
+        <aside className="self-start rounded-3xl bg-rosa-claro p-6 md:sticky md:top-4">
           <h2 className="text-2xl">Resumo</h2>
           <ul className="mt-4 space-y-2">{linhas.map((l) => <li key={l.id} className="flex justify-between gap-3"><span>{l.qtd}x {l.p!.nome}</span><span className="whitespace-nowrap">{reais(l.p!.preco * l.qtd)}</span></li>)}</ul>
-          <div className="mt-4 space-y-1 border-t border-caramelo pt-4">
+          <div className="mt-4 space-y-1 border-t border-rosa pt-4">
             <p className="flex justify-between"><span>{entrega === "entrega" ? "Entrega" : "Retirada"}</span><span>{frete ? reais(frete) : "Grátis"}</span></p>
             <p className="flex justify-between text-xl font-bold"><span>Total</span><span>{reais(total)}</span></p>
           </div>

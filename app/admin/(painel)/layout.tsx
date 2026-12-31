@@ -13,9 +13,9 @@ export default async function Painel({ children }: { children: React.ReactNode }
   const vendendo = podeVender(await lerConfig());
   return (
     <div className="pb-28 md:pb-16">
-      <header className="bg-espuma">
+      <header className="bg-rosa">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/" className="font-titulo text-xl">Cafezinho Cremoso</Link>
+          <Link href="/" className="flex items-center gap-2 font-titulo text-xl"><img src="/logo.png" alt="" width={44} height={44} />Cafezinho Cremoso</Link>
           <Menu />
           <form action={sair}><button className="link min-h-11 px-2">Sair</button></form>
         </div>

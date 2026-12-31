@@ -13,7 +13,7 @@ export default async function Ajustes() {
   const campo = (id: string, rotulo: string, valor: string, p: React.ComponentProps<"input"> = {}, ajuda = "") => (
     <div><label className="rotulo" htmlFor={id}>{rotulo}</label><input id={id} name={id} defaultValue={valor} aria-describedby={ajuda ? `${id}-ajuda` : undefined} className="campo" {...p} />{ajuda && <p id={`${id}-ajuda`} className="mt-1 text-sm text-cafe-claro">{ajuda}</p>}</div>
   );
-  const marca = (id: string, rotulo: string, v: boolean) => <label className="flex min-h-11 items-center gap-3 font-semibold"><input type="checkbox" name={id} defaultChecked={v} className="h-5 w-5 accent-cobalto" />{rotulo}</label>;
+  const marca = (id: string, rotulo: string, v: boolean) => <label className="flex min-h-11 items-center gap-3 font-semibold"><input type="checkbox" name={id} defaultChecked={v} className="h-5 w-5 accent-rosa-forte" />{rotulo}</label>;
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="text-4xl">Ajustes</h1>

@@ -20,7 +20,7 @@ export async function resumoCarrinho(entrada: unknown): Promise<Resumo> {
   const r = itensSchema.safeParse(entrada);
   const ids = r.success ? r.data.map((i) => i.id) : [];
   const sql = db();
-  const ps = ids.length ? await sql`select id, nome, slug, preco_centavos, estoque, imagens from loja.produtos where id in ${sql(ids)} and ativo` : [];
+  const ps = ids.length ? await sql`select id, nome || case when tamanho <> '' then ', ' || tamanho else '' end as nome, slug, preco_centavos, estoque, imagens from loja.produtos where id in ${sql(ids)} and ativo` : [];
   return {
     linhas: ps.map((p) => ({ id: p.id, nome: p.nome, slug: p.slug, preco: p.preco_centavos, max: Math.min(p.estoque ?? 50, 50), imagem: p.imagens[0] })),
     frete: c.frete_centavos, freteGratis: c.frete_gratis_centavos, vendendo: podeVender(c),

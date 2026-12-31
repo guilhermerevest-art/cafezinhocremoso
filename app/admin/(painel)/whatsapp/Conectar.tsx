@@ -42,7 +42,7 @@ export function Conectar() {
       {r.erro && <p role="alert" className="erro mb-4">{r.erro}</p>}
       {r.codigo ? (
         <div>
-          <p className="rounded-2xl bg-espuma py-5 text-center font-mono text-3xl font-bold tracking-widest select-all" aria-label="Código de conexão">{r.codigo.length === 8 ? `${r.codigo.slice(0, 4)}-${r.codigo.slice(4)}` : r.codigo}</p>
+          <p className="rounded-2xl bg-rosa-claro py-5 text-center font-mono text-3xl font-bold tracking-widest select-all" aria-label="Código de conexão">{r.codigo.length === 8 ? `${r.codigo.slice(0, 4)}-${r.codigo.slice(4)}` : r.codigo}</p>
           <ol className="mt-4 list-decimal space-y-1 pl-5"><li>Abra o WhatsApp e entre em Aparelhos conectados.</li><li>Toque em Conectar aparelho e depois em Conectar com número de telefone.</li><li>Digite o código acima.</li></ol>
         </div>
       ) : r.qr ? (

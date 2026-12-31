@@ -49,8 +49,8 @@ export default async function PaginaPedido({ params, searchParams }: PageProps<"
                 const feito = i < atual, agora = i === atual;
                 return (
                   <li key={s} aria-current={agora ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
-                    {i < lista.length - 1 && <span aria-hidden className={`absolute top-6 left-[11px] h-full w-0.5 ${feito ? "bg-cobalto" : "bg-linha"}`} />}
-                    <span aria-hidden className={`relative mt-0.5 h-6 w-6 shrink-0 rounded-full border-4 ${feito ? "border-cobalto bg-cobalto" : agora ? "border-cobalto bg-white" : "border-linha bg-white"}`} />
+                    {i < lista.length - 1 && <span aria-hidden className={`absolute top-6 left-[11px] h-full w-0.5 ${feito ? "bg-rosa-forte" : "bg-linha"}`} />}
+                    <span aria-hidden className={`relative mt-0.5 h-6 w-6 shrink-0 rounded-full border-4 ${feito ? "border-rosa-forte bg-rosa-forte" : agora ? "border-rosa-forte bg-white" : "border-linha bg-white"}`} />
                     <span className={agora ? "font-bold" : feito ? "" : "text-cafe-claro"}>{STATUS[s]}{h && i <= atual && <span className="block text-sm font-normal text-cafe-claro">{quando.format(h.em)}</span>}</span>
                   </li>
                 );

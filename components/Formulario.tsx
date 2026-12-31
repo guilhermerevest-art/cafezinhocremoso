@@ -27,7 +27,7 @@ export function Formulario({ acao, botao, enviando = "Salvando…", confirmar, c
       {r.erro && <p role="alert" className="erro">{r.erro}</p>}
       {perguntar && <p role="alert" className="aviso">{confirmar}</p>}
       <div className="flex flex-wrap items-center gap-3">
-        <button disabled={ocupado} className={perigo ? "botao-leve !border-chita !text-chita hover:!bg-chita hover:!text-white" : "botao"}>{ocupado ? enviando : perguntar ? `Sim, ${botao.toLowerCase()}` : botao}</button>
+        <button disabled={ocupado} className={perigo ? "botao-leve !border-alerta !text-alerta hover:!bg-alerta hover:!text-white" : "botao"}>{ocupado ? enviando : perguntar ? `Sim, ${botao.toLowerCase()}` : botao}</button>
         {perguntar && !ocupado && <button type="button" className="link min-h-11 px-2" onClick={() => setPerguntar(false)}>Voltar</button>}
         <span role="status" className="font-semibold text-[#1c6b43]">{r.ok}</span>
       </div>

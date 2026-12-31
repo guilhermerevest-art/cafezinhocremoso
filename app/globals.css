@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-esmalte: #f7f9f8;
-  --color-cobalto: #1d3f94;
-  --color-cobalto-escuro: #142d6e;
-  --color-cafe: #2f1a13;
-  --color-cafe-claro: #6b4c3f;
-  --color-espuma: #f6e6d0;
-  --color-caramelo: #d2935a;
-  --color-chita: #b8235a;
-  --color-linha: #dfe3e2;
+  --color-esmalte: #eef7fd;
+  --color-rosa-forte: #a33a55;
+  --color-rosa-forte-escuro: #7f2a41;
+  --color-rosa: #f7b9c0;
+  --color-rosa-claro: #fde4e7;
+  --color-cafe: #3b2219;
+  --color-cafe-claro: #6a4b3f;
+  --color-alerta: #a3330a;
+  --color-menta: #bad8d0;
+  --color-linha: #d5e2ea;
   --font-titulo: "Caprasimo", Georgia, serif;
   --font-texto: "Figtree Variable", system-ui, sans-serif;
 }
@@ -21,20 +22,20 @@
   h1, h2 { @apply font-titulo; font-weight: 400; line-height: 1.08; }
   a, button, summary { touch-action: manipulation; }
   button:not(:disabled), summary { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-cobalto); outline-offset: 3px; border-radius: 6px; }
-  .no-escuro :focus-visible { outline-color: var(--color-espuma); }
+  :focus-visible { outline: 3px solid var(--color-rosa-forte); outline-offset: 3px; border-radius: 6px; }
+  .no-escuro :focus-visible { outline-color: var(--color-rosa); }
 }
 
 @layer components {
-  .botao { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cobalto px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-cobalto-escuro disabled:opacity-50; }
-  .botao-leve { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-cobalto px-5 py-2 text-center font-semibold text-cobalto transition-colors hover:bg-cobalto hover:text-white disabled:opacity-50; }
+  .botao { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-rosa-forte px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-rosa-forte-escuro disabled:opacity-50; }
+  .botao-leve { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-rosa-forte px-5 py-2 text-center font-semibold text-rosa-forte transition-colors hover:bg-rosa-forte hover:text-white disabled:opacity-50; }
   .campo { @apply mt-1 block min-h-12 w-full rounded-xl border border-[#8b8f8e] bg-white px-4 py-2.5 text-base text-cafe; }
-  .campo[aria-invalid="true"] { @apply border-chita; }
+  .campo[aria-invalid="true"] { @apply border-alerta; }
   .rotulo { @apply block text-sm font-semibold; }
   .caixa { @apply rounded-3xl border border-linha bg-white p-5 sm:p-7; }
-  .link { @apply font-semibold text-cobalto underline underline-offset-4 hover:text-cobalto-escuro; }
-  .erro { @apply rounded-xl bg-[#fdebf1] px-4 py-3 text-sm font-medium text-[#8d1743]; }
-  .aviso { @apply rounded-xl bg-espuma px-4 py-3 text-sm; }
+  .link { @apply font-semibold text-rosa-forte underline underline-offset-4 hover:text-rosa-forte-escuro; }
+  .erro { @apply rounded-xl bg-[#fdeee4] px-4 py-3 text-sm font-medium text-[#8a2b08]; }
+  .aviso { @apply rounded-xl bg-rosa-claro px-4 py-3 text-sm; }
 }
 
 .vapor path { stroke-dasharray: 60 140; animation: vapor 5s ease-in-out infinite; }

@@ -6,7 +6,7 @@ import type { Pedido } from "@/lib/pedidos";
 import { STATUS, type Status } from "@/lib/status";
 
 const quando = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
-const cor: Record<Status, string> = { aguardando_pagamento: "bg-espuma", pago: "bg-cobalto text-white", em_preparo: "bg-[#dbe4fa]", enviado: "bg-[#dbe4fa]", pronto_retirada: "bg-[#dbe4fa]", entregue: "bg-[#dcefe4]", cancelado: "bg-linha" };
+const cor: Record<Status, string> = { aguardando_pagamento: "bg-rosa-claro", pago: "bg-rosa-forte text-white", em_preparo: "bg-[#d9ebe6]", enviado: "bg-[#d9ebe6]", pronto_retirada: "bg-[#d9ebe6]", entregue: "bg-[#dcefe4]", cancelado: "bg-linha" };
 
 export default async function Pedidos({ searchParams }: PageProps<"/admin">) {
   await exigirAdmin();
@@ -18,7 +18,7 @@ export default async function Pedidos({ searchParams }: PageProps<"/admin">) {
   const linhas = await sql<Pedido[]>`select * from loja.pedidos ${status ? sql`where status = ${status}` : sql``} order by id desc limit 31 offset ${(pagina - 1) * 30}`;
   const pedidos = linhas.slice(0, 30);
   const total = Object.values(contagem).reduce((a, b) => a + b, 0);
-  const filtro = (ativo: boolean) => `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold whitespace-nowrap ${ativo ? "border-cobalto bg-cobalto text-white" : "border-[#8b8f8e] bg-white"}`;
+  const filtro = (ativo: boolean) => `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold whitespace-nowrap ${ativo ? "border-rosa-forte bg-rosa-forte text-white" : "border-[#8b8f8e] bg-white"}`;
   const link = (n: number) => `/admin?${new URLSearchParams({ ...(status ? { status } : {}), pagina: String(n) })}`;
   return (
     <>
@@ -33,7 +33,7 @@ export default async function Pedidos({ searchParams }: PageProps<"/admin">) {
             <li key={p.id}><Link href={`/admin/pedidos/${p.id}`} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 p-4 hover:bg-esmalte md:grid-cols-[6rem_1fr_10rem_8rem_12rem]">
               <span className="font-bold">nº {p.numero}</span>
               <span className="order-3 truncate md:order-none">{p.cliente_nome}</span>
-              <span className="order-5 text-sm text-cafe-claro md:order-none">{quando.format(p.criado_em)}{p.status === "aguardando_pagamento" && Date.now() - p.criado_em.getTime() > 86_400_000 && <strong className="block text-chita">Mais de 1 dia sem Pix</strong>}</span>
+              <span className="order-5 text-sm text-cafe-claro md:order-none">{quando.format(p.criado_em)}{p.status === "aguardando_pagamento" && Date.now() - p.criado_em.getTime() > 86_400_000 && <strong className="block text-alerta">Mais de 1 dia sem Pix</strong>}</span>
               <span className="order-2 text-right font-bold md:order-none">{reais(p.total_centavos)}</span>
               <span className={`order-4 justify-self-end rounded-full px-3 py-1 text-center text-xs font-semibold md:order-none ${cor[p.status]}`}>{STATUS[p.status]}</span>
             </Link></li>
