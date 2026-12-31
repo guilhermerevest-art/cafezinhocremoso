@@ -6,7 +6,15 @@ import type { Status } from "./status";
 import { normalizarTelefone } from "./telefone";
 
 type Acesso = { url: string; chave: string; instancia: string };
+/** Com as variáveis de ambiente definidas, o painel não pede nada sobre o servidor. */
+export function acessoDoAmbiente(): Acesso | null {
+  const { EVOLUTION_API_URL: url, EVOLUTION_API_KEY: chave, EVOLUTION_INSTANCE: instancia } = process.env;
+  if (!url || !chave) return null;
+  return { url: url.trim().replace(/\/(manager\/?)?$/, ""), chave: chave.trim(), instancia: instancia?.trim() || "cafezinhocremoso" };
+}
 export async function lerAcesso(): Promise<Acesso | null> {
+  const ambiente = acessoDoAmbiente();
+  if (ambiente) return ambiente;
   const [a] = await db()<Acesso[]>`select url, chave, instancia from loja.whatsapp where id = 1`;
   return a?.url && a.chave && a.instancia ? a : null;
 }
