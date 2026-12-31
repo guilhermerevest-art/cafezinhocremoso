@@ -1,0 +1,43 @@
+import "server-only";
+import { cache } from "react";
+import { db } from "./db";
+import { normalizarChave } from "./pix";
+
+export type Config = {
+  pix_chave: string; pix_nome: string; pix_cidade: string; whatsapp: string; instagram: string;
+  frete_centavos: number; frete_gratis_centavos: number | null; entrega_ativa: boolean; entrega_info: string;
+  retirada_ativa: boolean; retirada_info: string; sobre: string;
+};
+export type Categoria = { id: number; nome: string; slug: string; ordem: number };
+export type Produto = {
+  id: number; nome: string; slug: string; resumo: string; descricao: string; preco_centavos: number;
+  preco_antigo_centavos: number | null; estoque: number | null; categoria_id: number | null; categoria: string | null;
+  imagens: string[]; ativo: boolean; destaque: boolean;
+};
+
+export const lerConfig = cache(async () => (await db()<Config[]>`select * from loja.config where id = 1`)[0]);
+export const podeVender = (c: Config) =>
+  Boolean(normalizarChave(c.pix_chave) && c.pix_nome && c.pix_cidade && (c.entrega_ativa || c.retirada_ativa));
+
+export const lerCategorias = cache(async () => db()<Categoria[]>`select * from loja.categorias order by ordem, nome`);
+
+const colunas = () => db()`p.id, p.nome, p.slug, p.resumo, p.descricao, p.preco_centavos, p.preco_antigo_centavos,
+  p.estoque, p.categoria_id, c.nome as categoria, p.imagens, p.ativo, p.destaque`;
+
+export async function listarProdutos(f: { categoria?: string; busca?: string; inativos?: boolean } = {}) {
+  const sql = db();
+  const termo = f.busca ? `%${f.busca.slice(0, 60).replace(/[\\%_]/g, "\\$&")}%` : null;
+  return sql<Produto[]>`select ${colunas()} from loja.produtos p left join loja.categorias c on c.id = p.categoria_id
+    where true ${f.inativos ? sql`` : sql`and p.ativo`} ${f.categoria ? sql`and c.slug = ${f.categoria}` : sql``}
+    ${termo ? sql`and (p.nome ilike ${termo} or p.resumo ilike ${termo})` : sql``}
+    order by (p.estoque is not distinct from 0), p.destaque desc, p.criado_em desc limit 200`;
+}
+export const lerProduto = cache(async (slug: string) =>
+  (await db()<Produto[]>`select ${colunas()} from loja.produtos p left join loja.categorias c on c.id = p.categoria_id
+    where p.slug = ${slug} and p.ativo`)[0]);
+export async function lerProdutoPorId(id: number) {
+  return (await db()<Produto[]>`select ${colunas()} from loja.produtos p left join loja.categorias c on c.id = p.categoria_id where p.id = ${id}`)[0];
+}
+
+export const urlSite = () =>
+  (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")).replace(/\/$/, "");

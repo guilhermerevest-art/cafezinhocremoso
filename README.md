@@ -1,0 +1,27 @@
+# Cafezinho Cremoso
+
+Loja online de peças artesanais e cafezinho cremoso: vitrine, carrinho, pedido com Pix, acompanhamento e painel de administração. Feita com Next.js e Postgres.
+
+## Rodar no computador
+
+1. Copie `.env.example` para `.env.local` e preencha `DATABASE_URL` com um banco **local**.
+2. `npm install`
+3. `node --env-file=.env.local scripts/migrate.mjs` cria as tabelas no schema `loja`.
+4. `node --env-file=.env.local scripts/seed-exemplo.mjs` cria produtos de exemplo (só funciona em banco local).
+5. `npm run dev`
+
+O primeiro acesso ao painel é criado em `/admin/primeiro-acesso?token=<SETUP_TOKEN>` e só funciona uma vez.
+
+## Publicação
+
+Na Vercel, cada build roda `scripts/migrate.mjs` antes de compilar. As tabelas ficam no schema `loja`, separadas do resto do banco. Se o banco já tiver outras tabelas, o script lista o que encontrou e para até `DB_MIGRATE=1`.
+
+Este repositório é público: senhas e chaves ficam nas variáveis de ambiente da Vercel. O acesso à Evolution API é cadastrado no painel, em WhatsApp.
+
+## Como funciona
+
+- **Pix:** o código é gerado com a chave cadastrada em Ajustes. A confirmação é manual: confira no banco e mude a etapa do pedido.
+- **Estoque:** o item é reservado quando o pedido é feito e volta quando ele é cancelado.
+- **WhatsApp:** cada mudança de etapa pode avisar o cliente. Se o envio falhar, o pedido continua normal e a falha aparece no histórico.
+
+`npm test` roda os testes de Pix, preços e telefones. `npm run typecheck` confere os tipos.

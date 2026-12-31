@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-esmalte: #f7f9f8;
+  --color-cobalto: #1d3f94;
+  --color-cobalto-escuro: #142d6e;
+  --color-cafe: #2f1a13;
+  --color-cafe-claro: #6b4c3f;
+  --color-espuma: #f6e6d0;
+  --color-caramelo: #d2935a;
+  --color-chita: #b8235a;
+  --color-linha: #dfe3e2;
+  --font-titulo: "Caprasimo", Georgia, serif;
+  --font-texto: "Figtree Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-esmalte text-cafe font-texto antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { @apply font-titulo; font-weight: 400; line-height: 1.08; }
+  a, button, summary { touch-action: manipulation; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-cobalto); outline-offset: 3px; border-radius: 6px; }
+  .no-escuro :focus-visible { outline-color: var(--color-espuma); }
+}
+
+@layer components {
+  .botao { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-cobalto px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-cobalto-escuro disabled:opacity-50; }
+  .botao-leve { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-cobalto px-5 py-2 text-center font-semibold text-cobalto transition-colors hover:bg-cobalto hover:text-white disabled:opacity-50; }
+  .campo { @apply mt-1 block min-h-12 w-full rounded-xl border border-[#8b8f8e] bg-white px-4 py-2.5 text-base text-cafe; }
+  .campo[aria-invalid="true"] { @apply border-chita; }
+  .rotulo { @apply block text-sm font-semibold; }
+  .caixa { @apply rounded-3xl border border-linha bg-white p-5 sm:p-7; }
+  .link { @apply font-semibold text-cobalto underline underline-offset-4 hover:text-cobalto-escuro; }
+  .erro { @apply rounded-xl bg-[#fdebf1] px-4 py-3 text-sm font-medium text-[#8d1743]; }
+  .aviso { @apply rounded-xl bg-espuma px-4 py-3 text-sm; }
+}
+
+.vapor path { stroke-dasharray: 60 140; animation: vapor 5s ease-in-out infinite; }
+.vapor path:nth-child(2) { animation-delay: -1.7s; }
+.vapor path:nth-child(3) { animation-delay: -3.2s; }
+@keyframes vapor { from { stroke-dashoffset: 60; opacity: 0; } 40% { opacity: .75; } to { stroke-dashoffset: -140; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vapor path { animation: none; stroke-dasharray: none; opacity: .5; }
+  * { transition: none !important; }
+}
