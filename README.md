@@ -23,5 +23,6 @@ Este repositório é público: senhas e chaves ficam nas variáveis de ambiente 
 - **Pix:** o código é gerado com a chave cadastrada em Ajustes. A confirmação é manual: confira no banco e mude a etapa do pedido.
 - **Estoque:** o item é reservado quando o pedido é feito e volta quando ele é cancelado.
 - **WhatsApp:** cada mudança de etapa pode avisar o cliente. Se o envio falhar, o pedido continua normal e a falha aparece no histórico.
+- **Google:** títulos, descrições, dados estruturados e `sitemap.xml` saem do cadastro (`lib/seo.ts`). A região atendida e o código do Search Console ficam em Ajustes.
 
-`npm test` roda os testes de Pix, preços e telefones. `npm run typecheck` confere os tipos.
+`npm test` roda os testes de Pix, preços, telefones e SEO. `npm run typecheck` confere os tipos.

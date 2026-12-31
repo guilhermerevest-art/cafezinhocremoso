@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { BotaoCarrinho, CarrinhoProvider } from "@/components/Carrinho";
-import { lerConfig } from "@/lib/loja";
+import { lerCategorias, lerConfig } from "@/lib/loja";
 import { mostrarTelefone, normalizarTelefone } from "@/lib/telefone";
 
 export const dynamic = "force-dynamic";
 
 export default async function LayoutLoja({ children }: { children: React.ReactNode }) {
-  const c = await lerConfig();
+  const [c, categorias] = await Promise.all([lerConfig(), lerCategorias()]);
   const zap = normalizarTelefone(c.whatsapp);
   return (
     <CarrinhoProvider>
@@ -26,10 +26,11 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
           <div>
             <p className="font-titulo text-2xl">Cafezinho Cremoso</p>
-            <p className="mt-2 max-w-xs">Cafezinho cremoso e quitandas congeladas.</p>
+            <p className="mt-2 max-w-xs">Cafezinho cremoso e quitandas congeladas.{c.cidade && ` Atendemos ${c.cidade}.`}</p>
           </div>
           <nav aria-label="Rodapé" className="flex flex-col items-start">
             <Link className="py-1.5 hover:underline" href="/#cardapio">Cardápio</Link>
+            {categorias.map((k) => <Link key={k.id} className="py-1.5 hover:underline" href={`/cardapio/${k.slug}`}>{k.nome}</Link>)}
             <Link className="py-1.5 hover:underline" href="/acompanhar">Acompanhar pedido</Link>
             <Link className="py-1.5 hover:underline" href="/privacidade">Privacidade e trocas</Link>
           </nav>

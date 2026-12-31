@@ -1,4 +1,5 @@
 "use server";
+import { lerVerificacao } from "@/lib/seo";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
@@ -145,12 +146,15 @@ export async function salvarAjustes(f: FormData): Promise<Retorno> {
   const frete = paraCentavos(t(f, "frete") || "0"), gratisTxt = t(f, "frete_gratis"), gratis = gratisTxt ? paraCentavos(gratisTxt) : null;
   if (frete === null || (gratisTxt && !gratis)) return { erro: "Confira os valores de entrega." };
   if (!f.has("entrega_ativa") && !f.has("retirada_ativa")) return { erro: "Ative a entrega, a retirada ou as duas." };
+  const verificacao = lerVerificacao(t(f, "google_verificacao", 300));
+  if (verificacao === null) return { erro: "O código do Google não parece certo. Copie de novo a etiqueta do Search Console." };
   const sql = db();
   await sql`update loja.config set ${sql({
     pix_chave: chave, pix_nome: t(f, "pix_nome", 25), pix_cidade: t(f, "pix_cidade", 15), whatsapp: zap,
     instagram: t(f, "instagram", 200).replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 30),
     frete_centavos: frete, frete_gratis_centavos: gratis, entrega_ativa: f.has("entrega_ativa"), entrega_info: t(f, "entrega_info", 200),
     retirada_ativa: f.has("retirada_ativa"), retirada_info: t(f, "retirada_info", 200), sobre: t(f, "sobre", 2000),
+    cidade: t(f, "cidade", 60), google_verificacao: verificacao,
   })} where id = 1`;
   return { ok: "Ajustes salvos." };
 }
