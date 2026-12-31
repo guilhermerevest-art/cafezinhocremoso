@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
 import { urlSite } from "@/lib/loja";
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/carrinho", "/finalizar"] }, sitemap: `${urlSite()}/sitemap.xml` };
+  return { rules: { userAgent: "*", allow: "/", disallow: ["/admin"] }, sitemap: `${urlSite()}/sitemap.xml` };
 }

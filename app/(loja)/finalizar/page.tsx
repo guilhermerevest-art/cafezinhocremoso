@@ -68,7 +68,6 @@ export default function Finalizar() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 pt-10">
-      <title>Finalizar pedido | Cafezinho Cremoso</title>
       <h1 className="text-4xl sm:text-5xl">Finalizar pedido</h1>
       <form onSubmit={enviar} onChange={(e) => { const n = (e.target as unknown as HTMLInputElement).name; if (erros[n]) setErros(({ [n]: _, ...resto }) => resto); }} noValidate className="mt-8 grid gap-8 md:grid-cols-[1fr_20rem]">
         <div className="space-y-10">

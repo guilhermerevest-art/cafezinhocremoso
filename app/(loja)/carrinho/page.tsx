@@ -10,7 +10,6 @@ export default function Carrinho() {
   const { resumo, falhou, linhas, problema, subtotal, vazio } = useResumo();
   return (
     <div className="mx-auto max-w-4xl px-4 pt-10">
-      <title>Carrinho | Cafezinho Cremoso</title>
       <h1 className="text-4xl sm:text-5xl">Carrinho</h1>
       {vazio ? (
         <div className="mt-8 rounded-3xl bg-rosa-claro p-8"><p className="text-lg">Seu carrinho está vazio.</p><Link href="/#cardapio" className="botao mt-5">Ver cardápio</Link></div>

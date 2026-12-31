@@ -34,6 +34,10 @@ export default async function Ajustes() {
           {campo("instagram", "Instagram", c.instagram)}
           <div><label className="rotulo" htmlFor="sobre">Nossa história (opcional)</label><textarea id="sobre" name="sobre" rows={5} maxLength={2000} defaultValue={c.sobre} className="campo" /></div>
         </section>
+        <section className="space-y-4"><h2 className="text-2xl">Google</h2>
+          {campo("cidade", "Cidade ou região atendida", c.cidade, { maxLength: 60 }, "Aparece no site e no título do Google, para quem busca na sua região. Escreva como em “Belo Horizonte e região”.")}
+          {campo("google_verificacao", "Código do Google Search Console", c.google_verificacao, { maxLength: 300, autoComplete: "off" }, "Escolha a opção “Tag HTML” no Search Console e cole aqui a etiqueta inteira.")}
+        </section>
       </Formulario></div>
       <section className="caixa mt-6"><h2 className="mb-4 text-2xl">Trocar senha</h2><Formulario acao={trocarSenha} botao="Trocar senha">
         <input type="hidden" name="usuario" autoComplete="username" value={eu.email} />

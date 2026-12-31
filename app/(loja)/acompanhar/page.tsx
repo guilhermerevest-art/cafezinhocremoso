@@ -6,7 +6,6 @@ export default function Acompanhar() {
   const [estado, acao, enviando] = useActionState(buscarPedido, {});
   return (
     <div className="mx-auto max-w-md px-4 pt-10">
-      <title>Acompanhar pedido | Cafezinho Cremoso</title>
       <h1 className="text-4xl sm:text-5xl">Acompanhar pedido</h1>
       <p className="mt-3">Informe o número do pedido e o WhatsApp usado na compra.</p>
       <form action={acao} className="mt-6 space-y-4">

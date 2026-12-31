@@ -6,13 +6,13 @@ import { normalizarChave } from "./pix";
 export type Config = {
   pix_chave: string; pix_nome: string; pix_cidade: string; whatsapp: string; instagram: string;
   frete_centavos: number; frete_gratis_centavos: number | null; entrega_ativa: boolean; entrega_info: string;
-  retirada_ativa: boolean; retirada_info: string; sobre: string;
+  retirada_ativa: boolean; retirada_info: string; sobre: string; cidade: string; google_verificacao: string;
 };
 export type Categoria = { id: number; nome: string; slug: string; ordem: number };
 export type Produto = {
   id: number; nome: string; tamanho: string; slug: string; resumo: string; descricao: string; preco_centavos: number;
-  preco_antigo_centavos: number | null; estoque: number | null; categoria_id: number | null; categoria: string | null;
-  imagens: string[]; ativo: boolean; destaque: boolean;
+  preco_antigo_centavos: number | null; estoque: number | null; categoria_id: number | null; categoria: string | null; categoria_slug: string | null;
+  imagens: string[]; ativo: boolean; destaque: boolean; atualizado_em: Date;
 };
 
 export const lerConfig = cache(async () => (await db()<Config[]>`select * from loja.config where id = 1`)[0]);
@@ -22,7 +22,7 @@ export const podeVender = (c: Config) =>
 export const lerCategorias = cache(async () => db()<Categoria[]>`select * from loja.categorias order by ordem, nome`);
 
 const colunas = () => db()`p.id, p.nome, p.tamanho, p.slug, p.resumo, p.descricao, p.preco_centavos, p.preco_antigo_centavos,
-  p.estoque, p.categoria_id, c.nome as categoria, p.imagens, p.ativo, p.destaque`;
+  p.estoque, p.categoria_id, c.nome as categoria, c.slug as categoria_slug, p.imagens, p.ativo, p.destaque, p.atualizado_em`;
 
 export async function listarProdutos(f: { categoria?: string; busca?: string; inativos?: boolean } = {}) {
   const sql = db();

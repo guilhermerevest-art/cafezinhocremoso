@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import { Foto } from "@/components/Arte";
 import { Comprar } from "@/components/Carrinho";
 import { reais } from "@/lib/dinheiro";
-import { lerConfig, lerProduto, lerTamanhos } from "@/lib/loja";
+import { DadosEstruturados } from "@/components/DadosEstruturados";
+import { lerConfig, lerProduto, lerTamanhos, urlSite } from "@/lib/loja";
+import { dadosDaTrilha, dadosDoProduto, descreverProduto, metadados, nomeCompleto } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/produto/[slug]">): Promise<Metadata> {
   const p = await lerProduto((await params).slug);
   if (!p) return {};
-  return { title: p.nome, description: p.resumo || undefined, openGraph: { title: p.nome, description: p.resumo || undefined, images: p.imagens[0] ? [`/imagem/${p.imagens[0]}`] : undefined } };
+  return metadados({ titulo: nomeCompleto(p), descricao: descreverProduto(p, await lerConfig()), caminho: `/produto/${p.slug}`, imagem: p.imagens[0] && `/imagem/${p.imagens[0]}` });
 }
 
 export default async function PaginaProduto({ params }: PageProps<"/produto/[slug]">) {
@@ -17,17 +19,23 @@ export default async function PaginaProduto({ params }: PageProps<"/produto/[slu
   if (!p) notFound();
   const [c, tamanhos] = await Promise.all([lerConfig(), lerTamanhos(p)]);
   const oferta = p.preco_antigo_centavos && p.preco_antigo_centavos > p.preco_centavos;
+  const trilha: [string, string][] = [["Início", "/"], [nomeCompleto(p), `/produto/${p.slug}`]];
+  if (p.categoria) trilha.splice(1, 0, [p.categoria, `/cardapio/${p.categoria_slug}`]);
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6">
-      <Link href="/#cardapio" className="link inline-block py-2">Ver cardápio</Link>
+      <DadosEstruturados dados={dadosDoProduto(urlSite(), p, tamanhos, descreverProduto(p, c))} />
+      <DadosEstruturados dados={dadosDaTrilha(urlSite(), trilha)} />
+      <nav aria-label="Você está em" className="flex flex-wrap items-center gap-2">
+        <Link href="/#cardapio" className="link inline-block py-2">Cardápio</Link>
+        {p.categoria && <><span aria-hidden>/</span><Link href={`/cardapio/${p.categoria_slug}`} className="link inline-block py-2">{p.categoria}</Link></>}
+      </nav>
       <div className="mt-4 grid gap-8 md:grid-cols-2 md:gap-12">
         <div className="grid grid-cols-3 gap-3 self-start">
-          <Foto id={p.imagens[0]} alt={p.nome} prioridade className="col-span-3 aspect-square w-full rounded-3xl" />
-          {p.imagens.slice(1).map((id, i) => <a key={id} href={`/imagem/${id}`}><Foto id={id} alt={`${p.nome}, foto ${i + 2}`} className="aspect-square w-full rounded-2xl" /></a>)}
+          <Foto id={p.imagens[0]} alt={nomeCompleto(p)} prioridade tamanhos="(min-width: 768px) 560px, 100vw" className="col-span-3 aspect-square w-full rounded-3xl" />
+          {p.imagens.slice(1).map((id, i) => <a key={id} href={`/imagem/${id}`}><Foto id={id} alt={`${p.nome}, foto ${i + 2}`} tamanhos="(min-width: 768px) 180px, 33vw" className="aspect-square w-full rounded-2xl" /></a>)}
         </div>
         <div>
-          {p.categoria && <p className="font-semibold text-cafe-claro">{p.categoria}</p>}
-          <h1 className="mt-1 text-4xl sm:text-5xl">{p.nome}</h1>
+          <h1 className="mt-1 text-4xl sm:text-5xl">{nomeCompleto(p)}</h1>
           {p.resumo && <p className="mt-3 text-lg">{p.resumo}</p>}
           <p className="mt-5 text-3xl font-bold">{reais(p.preco_centavos)}{oferta ? <s className="ml-3 text-xl font-normal text-cafe-claro"><span className="sr-only">antes </span>{reais(p.preco_antigo_centavos!)}</s> : null}</p>
           <p className="mt-1 text-cafe-claro">
