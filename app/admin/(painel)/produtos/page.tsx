@@ -17,8 +17,8 @@ export default async function Produtos({ searchParams }: PageProps<"/admin/produ
         <ul className="mt-6 divide-y divide-linha overflow-hidden rounded-3xl border border-linha bg-white">
           {produtos.map((p) => (
             <li key={p.id}><Link href={`/admin/produtos/${p.id}`} className="flex items-center gap-4 p-3 hover:bg-esmalte sm:p-4">
-              <Foto id={p.imagens[0]} alt="" className="h-16 w-16 shrink-0 rounded-xl" />
-              <span className="min-w-0 grow"><span className="block font-semibold">{p.nome}{p.tamanho && `, ${p.tamanho}`}</span><span className="text-sm text-cafe-claro">{p.estoque === null ? "Sem controle de estoque" : p.estoque === 0 ? "Esgotado" : `${p.estoque} em estoque`}{p.categoria && `, ${p.categoria}`}{!p.ativo && ", fora da loja"}</span></span>
+              <Foto id={p.imagens[0]} ilustracao={p.ilustracao} alt="" className="h-16 w-16 shrink-0 rounded-xl" />
+              <span className="min-w-0 grow"><span className="block font-semibold">{p.nome}{p.tamanho && `, ${p.tamanho}`}</span><span className="text-sm text-cafe-claro">{p.estoque === null ? "Sem controle de estoque" : p.estoque === 0 ? "Esgotado" : `${p.estoque} em estoque`}{p.categoria && `, ${p.categoria}`}{!p.ativo && ", fora da loja"}{!p.imagens.length && (p.ilustracao ? ", imagem provisória" : ", sem foto")}</span></span>
               <span className="font-bold whitespace-nowrap">{reais(p.preco_centavos)}</span>
             </Link></li>
           ))}

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { crc16, gerarPix, normalizarChave } from "../lib/pix.ts";
 import { paraCentavos } from "../lib/dinheiro.ts";
 import { normalizarTelefone } from "../lib/telefone.ts";
+import { linksDeCompartilhar, textoProduto } from "../lib/compartilhar.ts";
 import { encurtar, lerVerificacao, paraScript } from "../lib/seo.ts";
 
 test("crc16 bate com o valor de referência CCITT-FALSE", () => assert.equal(crc16("123456789"), "29B1"));
@@ -62,4 +63,12 @@ test("SEO: descrição cabe no Google e dados do painel não fecham o script", (
   const curto = encurtar("palavra ".repeat(40));
   assert.ok(curto.length <= 159 && curto.endsWith("palavra…"));
   assert.ok(!paraScript({ a: "</script><script>alert(1)</script>" }).includes("<"));
+});
+
+test("compartilhar: texto e link chegam inteiros ao WhatsApp", () => {
+  const texto = textoProduto("Café & canela 70%", 1200), url = "https://loja.exemplo/produto/cafe";
+  assert.equal(texto, "Café & canela 70% por R$ 12,00 na Cafezinho Cremoso");
+  const l = linksDeCompartilhar(texto, url);
+  assert.equal(new URL(l.whatsapp).searchParams.get("text"), `${texto}\n${url}`);
+  assert.equal(new URL(l.facebook).searchParams.get("u"), url);
 });

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { enderecoIlustracao } from "@/lib/compartilhar";
 
 /** Espuma escorrendo: a assinatura visual da loja, usada na divisa entre seções. */
 export function Espuma({ className = "" }: { className?: string }) {
@@ -36,8 +37,10 @@ export function Xicara({ className = "", completa = false }: { className?: strin
   );
 }
 
-export function Foto({ id, alt, className = "", prioridade = false, tamanhos = "96px" }: { id?: string; alt: string; className?: string; prioridade?: boolean; tamanhos?: string }) {
-  if (id) return <Image src={`/imagem/${id}`} alt={alt} width={1400} height={1400} sizes={tamanhos} preload={prioridade} className={`object-cover ${className}`} />;
+/** Foto do produto; sem ela, a imagem provisória; sem as duas, a xícara. */
+export function Foto({ id, ilustracao, alt, className = "", prioridade = false, tamanhos = "96px" }: { id?: string; ilustracao?: string; alt: string; className?: string; prioridade?: boolean; tamanhos?: string }) {
+  const src = id ? `/imagem/${id}` : ilustracao ? enderecoIlustracao(ilustracao) : null;
+  if (src) return <Image src={src} alt={alt} width={1400} height={1400} sizes={tamanhos} preload={prioridade} className={`object-cover ${className}`} />;
   return (
     <span role="img" aria-label={`${alt} (sem foto)`} className={`flex items-center justify-center bg-[#cfe4dd] ${className}`}>
       <Xicara className="h-3/5 w-3/5" />

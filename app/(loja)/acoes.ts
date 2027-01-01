@@ -3,12 +3,12 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { db } from "@/lib/db";
 import { dentroDoLimite } from "@/lib/limite";
-import { lerConfig, podeVender } from "@/lib/loja";
+import { fotosNaLoja, lerConfig, podeVender } from "@/lib/loja";
 import { criarPedido, ErroPedido, itensSchema, pedidoSchema } from "@/lib/pedidos";
 import { normalizarTelefone } from "@/lib/telefone";
 import { avisarStatus } from "@/lib/whatsapp";
 
-export type LinhaCarrinho = { id: number; nome: string; slug: string; preco: number; max: number; imagem?: string };
+export type LinhaCarrinho = { id: number; nome: string; slug: string; preco: number; max: number; imagem?: string; ilustracao: string };
 export type Resumo = {
   linhas: LinhaCarrinho[]; frete: number; freteGratis: number | null; vendendo: boolean;
   entrega: string | null; retirada: string | null;
@@ -20,9 +20,9 @@ export async function resumoCarrinho(entrada: unknown): Promise<Resumo> {
   const r = itensSchema.safeParse(entrada);
   const ids = r.success ? r.data.map((i) => i.id) : [];
   const sql = db();
-  const ps = ids.length ? await sql`select id, nome || case when tamanho <> '' then ', ' || tamanho else '' end as nome, slug, preco_centavos, estoque, imagens from loja.produtos where id in ${sql(ids)} and ativo` : [];
+  const ps = ids.length ? await sql`select id, nome || case when tamanho <> '' then ', ' || tamanho else '' end as nome, slug, preco_centavos, estoque, ilustracao, ${fotosNaLoja()} from loja.produtos p where id in ${sql(ids)} and ativo` : [];
   return {
-    linhas: ps.map((p) => ({ id: p.id, nome: p.nome, slug: p.slug, preco: p.preco_centavos, max: Math.min(p.estoque ?? 50, 50), imagem: p.imagens[0] })),
+    linhas: ps.map((p) => ({ id: p.id, nome: p.nome, slug: p.slug, preco: p.preco_centavos, max: Math.min(p.estoque ?? 50, 50), imagem: p.imagens[0], ilustracao: p.ilustracao })),
     frete: c.frete_centavos, freteGratis: c.frete_gratis_centavos, vendendo: podeVender(c),
     entrega: c.entrega_ativa ? c.entrega_info : null, retirada: c.retirada_ativa ? c.retirada_info : null,
   };

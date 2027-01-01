@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Foto } from "@/components/Arte";
 import { Comprar } from "@/components/Carrinho";
+import { Compartilhar } from "@/components/Compartilhar";
+import { enderecoIlustracao, textoProduto } from "@/lib/compartilhar";
 import { reais } from "@/lib/dinheiro";
 import { DadosEstruturados } from "@/components/DadosEstruturados";
 import { lerConfig, lerProduto, lerTamanhos, urlSite } from "@/lib/loja";
@@ -11,7 +13,7 @@ import { dadosDaTrilha, dadosDoProduto, descreverProduto, metadados, nomeComplet
 export async function generateMetadata({ params }: PageProps<"/produto/[slug]">): Promise<Metadata> {
   const p = await lerProduto((await params).slug);
   if (!p) return {};
-  return metadados({ titulo: nomeCompleto(p), descricao: descreverProduto(p, await lerConfig()), caminho: `/produto/${p.slug}`, imagem: p.imagens[0] && `/imagem/${p.imagens[0]}` });
+  return metadados({ titulo: nomeCompleto(p), descricao: descreverProduto(p, await lerConfig()), caminho: `/produto/${p.slug}`, imagem: p.imagens[0] ? `/imagem/${p.imagens[0]}` : p.ilustracao ? enderecoIlustracao(p.ilustracao) : undefined });
 }
 
 export default async function PaginaProduto({ params }: PageProps<"/produto/[slug]">) {
@@ -31,7 +33,8 @@ export default async function PaginaProduto({ params }: PageProps<"/produto/[slu
       </nav>
       <div className="mt-4 grid gap-8 md:grid-cols-2 md:gap-12">
         <div className="grid grid-cols-3 gap-3 self-start">
-          <Foto id={p.imagens[0]} alt={nomeCompleto(p)} prioridade tamanhos="(min-width: 768px) 560px, 100vw" className="col-span-3 aspect-square w-full rounded-3xl" />
+          <Foto id={p.imagens[0]} ilustracao={p.ilustracao} alt={nomeCompleto(p)} prioridade tamanhos="(min-width: 768px) 560px, 100vw" className="col-span-3 aspect-square w-full rounded-3xl" />
+          {!p.imagens.length && p.ilustracao && <p className="col-span-3 text-sm text-cafe-claro">Imagem meramente ilustrativa.</p>}
           {p.imagens.slice(1).map((id, i) => <a key={id} href={`/imagem/${id}`}><Foto id={id} alt={`${p.nome}, foto ${i + 2}`} tamanhos="(min-width: 768px) 180px, 33vw" className="aspect-square w-full rounded-2xl" /></a>)}
         </div>
         <div>
@@ -52,6 +55,7 @@ export default async function PaginaProduto({ params }: PageProps<"/produto/[slu
             {c.entrega_ativa && <p>Entrega: {c.frete_centavos ? reais(c.frete_centavos) : "grátis"}{c.frete_centavos && c.frete_gratis_centavos ? `, grátis em pedidos a partir de ${reais(c.frete_gratis_centavos)}` : ""}. {c.entrega_info}</p>}
             {c.retirada_ativa && <p className="mt-1">Retirada grátis. {c.retirada_info}</p>}
           </div>
+          <Compartilhar titulo={nomeCompleto(p)} texto={textoProduto(nomeCompleto(p), p.preco_centavos)} url={`${urlSite()}/produto/${p.slug}`} />
         </div>
       </div>
     </div>

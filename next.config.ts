@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   // As fotos chegam em até 1400 px; aqui saem no tamanho da tela e em formato leve.
-  images: { localPatterns: [{ pathname: "/imagem/**", search: "" }] },
+  images: { localPatterns: [{ pathname: "/imagem/**", search: "" }, { pathname: "/ilustrativas/**", search: "" }] },
   async headers() {
     return [
       {

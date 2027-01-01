@@ -76,7 +76,7 @@ export async function salvarProduto(f: FormData): Promise<Retorno> {
   if (estoque !== null && (!/^\d{1,6}$/.test(estTxt))) return { erro: "O estoque precisa ser um número inteiro, ou vazio para não controlar." };
   const imagens = f.getAll("imagens").map(String).filter((i) => /^[0-9a-f-]{36}$/.test(i)).slice(0, 8);
   const tamanho = t(f, "tamanho", 30);
-  const dados = { nome, tamanho, resumo: t(f, "resumo", 200), descricao: t(f, "descricao", 5000), preco_centavos: preco, preco_antigo_centavos: antigo, estoque, categoria_id: inteiro(f.get("categoria_id")), imagens, ativo: f.has("ativo"), destaque: f.has("destaque") };
+  const dados = { nome, tamanho, resumo: t(f, "resumo", 200), descricao: t(f, "descricao", 5000), preco_centavos: preco, preco_antigo_centavos: antigo, estoque, categoria_id: inteiro(f.get("categoria_id")), imagens, ativo: f.has("ativo"), ...(f.has("sem_ilustracao") && { ilustracao: "" }), destaque: f.has("destaque") };
   const sql = db();
   const id = inteiro(f.get("id"));
   if (id) {
