@@ -22,7 +22,7 @@ export default async function EditarProduto({ params }: PageProps<"/admin/produt
       <div className="caixa mt-6">
         <Formulario acao={salvarProduto} botao="Salvar produto" className="space-y-5">
           {p && <><input type="hidden" name="id" value={p.id} /><input type="hidden" name="estoque_visto" value={p.estoque ?? ""} /></>}
-          <Fotos iniciais={p?.imagens ?? []} />
+          <Fotos iniciais={p?.imagens ?? []} ilustracao={p?.ilustracao} />
           <div><label className="rotulo" htmlFor="nome">Nome</label><input id="nome" name="nome" required maxLength={120} defaultValue={p?.nome} className="campo" /></div>
           <div><label className="rotulo" htmlFor="tamanho">Tamanho (opcional)</label><input id="tamanho" name="tamanho" maxLength={30} defaultValue={p?.tamanho} placeholder="500 g" aria-describedby="tamanho-ajuda" className="campo" /><p id="tamanho-ajuda" className="mt-1 text-sm text-cafe-claro">Para vender em 1 kg e 500 g, cadastre dois produtos com o mesmo nome e a mesma categoria. Eles aparecem juntos na loja.</p></div>
           <div className="grid gap-4 sm:grid-cols-2">

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { metadados } from "@/lib/seo";
 import { lerConfig } from "@/lib/loja";
 import { mostrarTelefone, normalizarTelefone } from "@/lib/telefone";
 
-export const metadata: Metadata = { title: "Privacidade e trocas" };
+export const metadata: Metadata = metadados({ titulo: "Privacidade e trocas", descricao: "Como a Cafezinho Cremoso usa seus dados e como pedir troca ou ajuda com um pedido.", caminho: "/privacidade" });
 export default async function Privacidade() {
   const zap = normalizarTelefone((await lerConfig()).whatsapp);
   return (

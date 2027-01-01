@@ -1,4 +1,5 @@
 "use server";
+import { lerVerificacao } from "@/lib/seo";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
@@ -75,7 +76,7 @@ export async function salvarProduto(f: FormData): Promise<Retorno> {
   if (estoque !== null && (!/^\d{1,6}$/.test(estTxt))) return { erro: "O estoque precisa ser um número inteiro, ou vazio para não controlar." };
   const imagens = f.getAll("imagens").map(String).filter((i) => /^[0-9a-f-]{36}$/.test(i)).slice(0, 8);
   const tamanho = t(f, "tamanho", 30);
-  const dados = { nome, tamanho, resumo: t(f, "resumo", 200), descricao: t(f, "descricao", 5000), preco_centavos: preco, preco_antigo_centavos: antigo, estoque, categoria_id: inteiro(f.get("categoria_id")), imagens, ativo: f.has("ativo"), destaque: f.has("destaque") };
+  const dados = { nome, tamanho, resumo: t(f, "resumo", 200), descricao: t(f, "descricao", 5000), preco_centavos: preco, preco_antigo_centavos: antigo, estoque, categoria_id: inteiro(f.get("categoria_id")), imagens, ativo: f.has("ativo"), ...(f.has("sem_ilustracao") && { ilustracao: "" }), destaque: f.has("destaque") };
   const sql = db();
   const id = inteiro(f.get("id"));
   if (id) {
@@ -145,12 +146,15 @@ export async function salvarAjustes(f: FormData): Promise<Retorno> {
   const frete = paraCentavos(t(f, "frete") || "0"), gratisTxt = t(f, "frete_gratis"), gratis = gratisTxt ? paraCentavos(gratisTxt) : null;
   if (frete === null || (gratisTxt && !gratis)) return { erro: "Confira os valores de entrega." };
   if (!f.has("entrega_ativa") && !f.has("retirada_ativa")) return { erro: "Ative a entrega, a retirada ou as duas." };
+  const verificacao = lerVerificacao(t(f, "google_verificacao", 300));
+  if (verificacao === null) return { erro: "O código do Google não parece certo. Copie de novo a etiqueta do Search Console." };
   const sql = db();
   await sql`update loja.config set ${sql({
     pix_chave: chave, pix_nome: t(f, "pix_nome", 25), pix_cidade: t(f, "pix_cidade", 15), whatsapp: zap,
     instagram: t(f, "instagram", 200).replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 30),
     frete_centavos: frete, frete_gratis_centavos: gratis, entrega_ativa: f.has("entrega_ativa"), entrega_info: t(f, "entrega_info", 200),
     retirada_ativa: f.has("retirada_ativa"), retirada_info: t(f, "retirada_info", 200), sobre: t(f, "sobre", 2000),
+    cidade: t(f, "cidade", 60), google_verificacao: verificacao,
   })} where id = 1`;
   return { ok: "Ajustes salvos." };
 }

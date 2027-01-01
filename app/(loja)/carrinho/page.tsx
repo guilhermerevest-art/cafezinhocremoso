@@ -10,7 +10,6 @@ export default function Carrinho() {
   const { resumo, falhou, linhas, problema, subtotal, vazio } = useResumo();
   return (
     <div className="mx-auto max-w-4xl px-4 pt-10">
-      <title>Carrinho | Cafezinho Cremoso</title>
       <h1 className="text-4xl sm:text-5xl">Carrinho</h1>
       {vazio ? (
         <div className="mt-8 rounded-3xl bg-rosa-claro p-8"><p className="text-lg">Seu carrinho está vazio.</p><Link href="/#cardapio" className="botao mt-5">Ver cardápio</Link></div>
@@ -22,7 +21,7 @@ export default function Carrinho() {
               <li key={id} className="flex gap-4 py-5">
                 {p ? (
                   <>
-                    <Foto id={p.imagem} alt="" className="h-24 w-24 shrink-0 rounded-2xl" />
+                    <Foto id={p.imagem} ilustracao={p.ilustracao} alt="" className="h-24 w-24 shrink-0 rounded-2xl" />
                     <div className="min-w-0 grow">
                       <Link href={`/produto/${p.slug}`} className="font-semibold hover:underline">{p.nome}</Link>
                       <p>{reais(p.preco)}</p>

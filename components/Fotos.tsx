@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { enderecoIlustracao } from "@/lib/compartilhar";
 
 async function reduzir(arquivo: File): Promise<Blob> {
   const url = URL.createObjectURL(arquivo);
@@ -17,8 +18,9 @@ async function reduzir(arquivo: File): Promise<Blob> {
   } finally { URL.revokeObjectURL(url); }
 }
 
-export function Fotos({ iniciais }: { iniciais: string[] }) {
+export function Fotos({ iniciais, ilustracao }: { iniciais: string[]; ilustracao?: string }) {
   const [fotos, setFotos] = useState(iniciais);
+  const [provisoria, setProvisoria] = useState(Boolean(ilustracao));
   const [msg, setMsg] = useState("");
   const [enviando, setEnviando] = useState(false);
   const entrada = useRef<HTMLInputElement>(null);
@@ -41,6 +43,14 @@ export function Fotos({ iniciais }: { iniciais: string[] }) {
     <fieldset>
       <legend className="rotulo">Fotos</legend>
       <p className="text-sm text-cafe-claro">Até 8. A primeira é a capa.</p>
+      {ilustracao && !provisoria && <input type="hidden" name="sem_ilustracao" value="1" />}
+      {ilustracao && provisoria && !fotos.length && (
+        <div className="mt-2 flex items-center gap-4">
+          <img src={enderecoIlustracao(ilustracao)} alt="Imagem provisória" className="h-28 w-28 shrink-0 rounded-2xl object-cover" />
+          <div className="text-sm"><p>Imagem provisória. Ela sai da loja quando você adicionar uma foto sua.</p>
+            <button type="button" className="link min-h-11" onClick={() => { setProvisoria(false); setMsg("Imagem provisória removida. Salve o produto para confirmar."); }}>Remover imagem provisória</button></div>
+        </div>
+      )}
       <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {fotos.map((id, i) => (
           <li key={id}>
